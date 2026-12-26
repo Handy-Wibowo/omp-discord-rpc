@@ -67,7 +67,7 @@ describe("loadSettings precedence", () => {
 			showButtons: true,
 			showFiles: false,
 			shortModel: true,
-			largeImage: "https://omp.sh/favicon.png",
+			largeImage: "https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png",
 		});
 	});
 

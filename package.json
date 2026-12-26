@@ -73,7 +73,7 @@
 			},
 			"large_image": {
 				"type": "string",
-				"default": "https://omp.sh/favicon.png",
+				"default": "https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png",
 				"description": "Discord large image: an https image URL or an uploaded Rich Presence asset key (empty hides it)"
 			}
 		}

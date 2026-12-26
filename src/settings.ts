@@ -8,7 +8,8 @@ import type { PresenceSettings } from "./presence";
 import { configFile, readJsonFile, writeJsonAtomic } from "./state";
 
 export const PLUGIN_NAME = "omp-discord-rpc";
-export const DEFAULT_LARGE_IMAGE = "https://omp.sh/favicon.png";
+export const DEFAULT_LARGE_IMAGE =
+	"https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png";
 
 export interface Settings extends PresenceSettings {
 	showFiles: boolean;

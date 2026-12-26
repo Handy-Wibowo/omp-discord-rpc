@@ -107,7 +107,7 @@ Set with `omp plugin config set omp-discord-rpc <key> <value>`, or edit the mani
 | `show_files` | `false` | Show file basenames in activity text (`Editing tracker.ts` instead of `Editing files`). |
 | `short_model` | `true` | Shorten hyphenated model ids (`DeepSeek v4.1 Flash` instead of `DeepSeek-v4-1-flash-1214`). |
 | `show_buttons` | `true` | Show the "Oh My Pi" link button on the Discord activity. |
-| `large_image` | `https://omp.sh/favicon.png` | Large image URL or uploaded Rich Presence asset key. Empty hides it. |
+| `large_image` | `https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png` | Large image URL or uploaded Rich Presence asset key. Defaults to this repo's icon. Empty hides it. |
 
 Other env vars: `OMP_DISCORD_RPC_DIR` (state folder, default `~/.omp/discord-rpc`), `OMP_DISCORD_RPC_IPC_PATH` (override Discord socket path), `OMP_DISCORD_RPC_HEARTBEAT_MS` (idle re-send interval, default `15000`, minimum `5000`).
 

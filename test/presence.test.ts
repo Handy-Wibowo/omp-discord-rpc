@@ -174,11 +174,11 @@ describe("buildPresence", () => {
 	test("large image adds assets and long fields stay within 128 bytes", () => {
 		const built = buildPresence(
 			{ threads: [thread({ activity: `Editing ${"x".repeat(300)}`, model: "M".repeat(200) })], subagents: 0 },
-			{ ...settings, largeImage: "https://omp.sh/favicon.png" },
+			{ ...settings, largeImage: "https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png" },
 		)!;
 		expect(Buffer.byteLength(built.details, "utf8")).toBeLessThanOrEqual(128);
 		expect(Buffer.byteLength(built.state, "utf8")).toBeLessThanOrEqual(128);
-		expect(built.activity.assets?.large_image).toBe("https://omp.sh/favicon.png");
+		expect(built.activity.assets?.large_image).toBe("https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png");
 	});
 
 	test("signature changes with text but not with object identity", () => {
