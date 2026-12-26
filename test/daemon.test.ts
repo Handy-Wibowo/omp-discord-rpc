@@ -44,7 +44,7 @@ function thread(overrides: Partial<PresenceThread> = {}): PresenceThread {
 		idleSince: T0 + 1,
 		model: "DeepSeek V4.1 Flash",
 		effort: "max",
-		project: "ai_project",
+		project: "demo",
 		tokens: 1234,
 		...overrides,
 	};
@@ -115,7 +115,7 @@ describe("DiscordDaemon", () => {
 			name: "omp",
 			type: 0,
 			details: "Thinking",
-			state: "ai_project · DeepSeek V4.1 Flash · max · 1.2K tokens · 1 subagent",
+			state: "demo · DeepSeek V4.1 Flash · max · 1.2K tokens · 1 subagent",
 			timestamps: { start: T0 - 5000 },
 		});
 		expect(activity?.buttons).toEqual([{ label: "Oh My Pi", url: "https://github.com/can1357/oh-my-pi" }]);

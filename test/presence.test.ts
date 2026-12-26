@@ -37,7 +37,7 @@ function thread(overrides: Partial<PresenceThread> = {}): PresenceThread {
 		idleSince: now,
 		model: "DeepSeek V4.1 Flash",
 		effort: "max",
-		project: "ai_project",
+		project: "demo",
 		tokens: 1234,
 		...overrides,
 	};
@@ -93,7 +93,7 @@ describe("model and project labels", () => {
 	});
 
 	test("takes the last path segment from Windows and POSIX paths", () => {
-		expect(projectNameFromCwd("E:\\ai_project")).toBe("ai_project");
+		expect(projectNameFromCwd("C:\\projects\\demo")).toBe("demo");
 		expect(projectNameFromCwd("/home/me/code/omp/")).toBe("omp");
 		expect(projectNameFromCwd("/")).toBeUndefined();
 		expect(projectNameFromCwd("")).toBeUndefined();
@@ -162,7 +162,7 @@ describe("buildPresence", () => {
 
 	test("showProject adds the folder name", () => {
 		const built = buildPresence({ threads: [thread()], subagents: 0 }, { ...settings, showProject: true })!;
-		expect(built.state).toBe("ai_project · DeepSeek V4.1 Flash · max · 1.2K tokens");
+		expect(built.state).toBe("demo · DeepSeek V4.1 Flash · max · 1.2K tokens");
 	});
 
 	test("subagent count is appended to the state line", () => {

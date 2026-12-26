@@ -56,7 +56,7 @@ function setup(extraEnv: Record<string, string | undefined> = {}, options: Parti
 
 function context(overrides: Partial<OmpContext> = {}): OmpContext {
 	return {
-		cwd: "E:\\ai_project",
+		cwd: "C:\\projects\\demo",
 		model: { id: "deepseek-v4-1-flash-1214", name: "DeepSeek V4.1 Flash" },
 		hasUI: false,
 		agent: { kind: "main", id: "main-1", name: "main" },
@@ -88,7 +88,7 @@ describe("Tracker", () => {
 			activity: "Idle",
 			model: "DeepSeek V4.1 Flash",
 			effort: "high",
-			project: "ai_project",
+			project: "demo",
 		});
 		expect(file?.threads[0]?.tokens).toBeUndefined();
 		expect(file?.settings.clientId).toBe("123456789012345678");

@@ -5,8 +5,8 @@ import { basenameOf, classifyCommand, describeToolActivity, fileFromArgs } from 
 
 describe("tool activity text", () => {
 	test("edits and reads hide file names unless showFile is on", () => {
-		expect(describeToolActivity("edit", { path: "E:\\ai_project\\src\\tracker.ts" })).toBe("Editing files");
-		expect(describeToolActivity("edit", { path: "E:\\ai_project\\src\\tracker.ts" }, true)).toBe("Editing tracker.ts");
+		expect(describeToolActivity("edit", { path: "C:\\projects\\demo\\src\\tracker.ts" })).toBe("Editing files");
+		expect(describeToolActivity("edit", { path: "C:\\projects\\demo\\src\\tracker.ts" }, true)).toBe("Editing tracker.ts");
 		expect(describeToolActivity("write", { file_path: "/repo/README.md" }, true)).toBe("Editing README.md");
 		expect(describeToolActivity("read", { filePath: "nested/dir/daemon.ts" }, true)).toBe("Reading daemon.ts");
 	});
