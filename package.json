@@ -1,0 +1,81 @@
+{
+	"name": "omp-discord-rpc",
+	"version": "0.2.0",
+	"description": "Discord Rich Presence for omp and Tern: shows your model, activity and tokens on Discord, with a Tern widget and palette controls",
+	"type": "module",
+	"license": "SEE LICENSE IN LICENSE",
+	"author": "Handy Wibowo",
+	"homepage": "https://github.com/Handy-Wibowo/omp-discord-rpc",
+	"repository": {
+		"type": "git",
+		"url": "git+https://github.com/Handy-Wibowo/omp-discord-rpc.git"
+	},
+	"keywords": ["omp", "omp-plugin", "oh-my-pi", "tern", "discord", "rich-presence", "rpc"],
+	"files": ["src", "tern-plugin", "assets", "README.md", "LICENSE"],
+	"scripts": {
+		"test": "bun test"
+	},
+	"engines": {
+		"omp": ">=19.8.0"
+	},
+	"omp": {
+		"extensions": ["./src/extension.ts"],
+		"settings": {
+			"client_id": {
+				"type": "string",
+				"description": "Discord application ID (17-20 digits) from discord.com/developers/applications; OMP_DISCORD_RPC_CLIENT_ID overrides it",
+				"env": "OMP_DISCORD_RPC_CLIENT_ID"
+			},
+			"enabled": {
+				"type": "boolean",
+				"default": true,
+				"description": "Show Discord Rich Presence for this omp process"
+			},
+			"app_name": {
+				"type": "string",
+				"default": "omp",
+				"description": "Name shown after \"Playing\" in Discord"
+			},
+			"show_project": {
+				"type": "boolean",
+				"default": false,
+				"description": "Show the workspace folder name in the Discord status"
+			},
+			"show_model": {
+				"type": "boolean",
+				"default": true,
+				"description": "Show the current model name in the Discord status"
+			},
+			"show_effort": {
+				"type": "boolean",
+				"default": true,
+				"description": "Show the thinking effort beside the model"
+			},
+			"show_tokens": {
+				"type": "boolean",
+				"default": true,
+				"description": "Show total tokens (input, output, cache reads and writes) across all omp sessions"
+			},
+			"show_files": {
+				"type": "boolean",
+				"default": false,
+				"description": "Show file basenames while reading or editing (off: generic text)"
+			},
+			"short_model": {
+				"type": "boolean",
+				"default": true,
+				"description": "Shorten model ids for Discord (e.g. \"DeepSeek v4.1 Flash\" instead of \"DeepSeek-v4-1-flash-1214\")"
+			},
+			"show_buttons": {
+				"type": "boolean",
+				"default": true,
+				"description": "Show the Oh My Pi link button on the Discord activity"
+			},
+			"large_image": {
+				"type": "string",
+				"default": "https://omp.sh/favicon.png",
+				"description": "Discord large image: an https image URL or an uploaded Rich Presence asset key (empty hides it)"
+			}
+		}
+	}
+}

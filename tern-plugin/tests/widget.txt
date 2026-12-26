@@ -1,0 +1,9 @@
+size 1280 800
+ready
+widgets set omp-discord-rpc/presence
+expect-node "#widgetbar .wg[data-widget='omp-discord-rpc/presence']"
+shot widget
+palette "Discord RPC: Status"
+key Enter
+wait 200
+shot status-toast

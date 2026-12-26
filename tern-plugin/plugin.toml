@@ -1,0 +1,7 @@
+schema = 1
+id = "omp-discord-rpc"
+name = "omp Discord RPC"
+version = "0.2.0"
+description = "Shows what omp is doing on your Discord profile, with a widget and palette controls"
+icon = "app-omp"
+window = "window.luau"

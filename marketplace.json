@@ -1,0 +1,14 @@
+{
+	"name": "omp-discord-rpc",
+	"owner": {
+		"name": "Handy Wibowo"
+	},
+	"plugins": [
+		{
+			"name": "omp-discord-rpc",
+			"source": "./",
+			"description": "Discord Rich Presence for omp in Tern: model, activity and tokens on Discord, with a Tern widget to toggle and configure it",
+			"version": "0.2.0"
+		}
+	]
+}
