@@ -15,6 +15,13 @@ Thinking
 DeepSeek v4.1 Flash · max · 66.9M tokens · 2 sessions
 ```
 
+## Discord cards
+
+| Mini profile | Full activity card |
+| --- | --- |
+| <img src="assets/discord-mini.png" width="380" alt="Discord mini profile showing Playing omp, Idle, DeepSeek v4.1 Flash, max, tokens and timer"> | <img src="assets/discord-full.png" width="380" alt="Discord full activity card showing Playing omp, Thinking, DeepSeek v4.1 Flash, max, tokens, 2 sessions and timer"> |
+| Compact card when hovering a user in Discord — status and fields can truncate. | Full card in the profile's Current activity — all fields visible. |
+
 ## Features
 
 - **One Rich Presence for every omp session.** A small background daemon aggregates all running omp processes (Tern tabs, terminals, editors) into one Discord activity: the newest session's activity (`Thinking`, `Editing files`, `Running tests`, `Working with git`, `Browsing the web`, …, or `Idle`), the model and thinking effort, total tokens across all omp sessions, and a session timer. With more than one session running, the state line adds `· N sessions`.
