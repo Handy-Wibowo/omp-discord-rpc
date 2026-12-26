@@ -95,6 +95,20 @@ describe("loadSettings precedence", () => {
 		expect(overridden.appName).toBe("env-omp");
 	});
 
+	test("shared large_image overrides plugin config and default, and empty hides it", async () => {
+		const env = tempEnv();
+		writeSharedConfig({ large_image: "https://example.com/icon.png" }, env);
+		expect((await loadSettings(process.cwd(), env)).largeImage).toBe("https://example.com/icon.png");
+		writeSharedConfig({ large_image: "asset_key" }, env);
+		expect((await loadSettings(process.cwd(), env)).largeImage).toBe("asset_key");
+		writeSharedConfig({ large_image: "" }, env);
+		expect((await loadSettings(process.cwd(), env)).largeImage).toBe("");
+		writeSharedConfig({ large_image: undefined }, env);
+		expect((await loadSettings(process.cwd(), env)).largeImage).toBe(
+			"https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png",
+		);
+	});
+
 	test("reads plugin settings from a lockfile when the omp loader is unavailable", async () => {
 		const dir = fs.mkdtempSync(path.join(os.tmpdir(), "omp-discord-rpc-home-"));
 		tempDirs.push(dir);

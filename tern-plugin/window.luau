@@ -322,6 +322,70 @@ tern.command({
 })
 
 tern.command({
+	id = "set-large-image",
+	title = "Discord RPC: Set large image…",
+	description = "Set the Rich Presence large image: an https image URL, an uploaded asset key, or empty for the default icon",
+	group = "omp Discord RPC",
+	icon = "app-omp",
+	run = function(cx)
+		local cfg = readConfig()
+		local current = if type(cfg.large_image) == "string" then cfg.large_image else ""
+		cx:prompt({
+			value = current,
+			placeholder = "https://… image URL, asset key, or empty for default",
+			icon = "app-omp",
+			action = "save",
+		}):next(function(text, _err, nextCx)
+			if text == nil or nextCx == nil then
+				return
+			end
+			local value = string.gsub(text, "^%s+", "")
+			value = string.gsub(value, "%s+$", "")
+			local latest = readConfig()
+			if value == "" then
+				latest.large_image = nil
+				local ok, err = writeConfig(latest)
+				if not ok then
+					nextCx:toast("error", "Discord RPC: could not save config", err)
+					return
+				end
+				recompute(false)
+				nextCx:toast(
+					"success",
+					"Discord RPC: large image reset",
+					"Using the default repo icon. Running omp sessions pick it up within a few seconds."
+				)
+				return
+			end
+			if
+				#value > 512
+				or string.find(value, "[%s\"'<>]") ~= nil
+				or (string.sub(value, 1, 8) ~= "https://" and string.match(value, "^[%w_%-%.]+$") == nil)
+			then
+				nextCx:toast(
+					"error",
+					"Discord RPC: invalid large image",
+					"Use an https:// image URL, a Discord Rich Presence asset key, or leave empty for the default."
+				)
+				return
+			end
+			latest.large_image = value
+			local ok, err = writeConfig(latest)
+			if not ok then
+				nextCx:toast("error", "Discord RPC: could not save config", err)
+				return
+			end
+			recompute(false)
+			nextCx:toast(
+				"success",
+				"Discord RPC: large image saved",
+				"Running omp sessions pick it up within a few seconds."
+			)
+		end)
+	end,
+})
+
+tern.command({
 	id = "set-id",
 	title = "Discord RPC: Set application ID…",
 	description = "Set the Discord application ID used for Rich Presence",

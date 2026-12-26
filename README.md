@@ -23,8 +23,9 @@ DeepSeek v4.1 Flash · max · 66.9M tokens · 2 sessions
 - **Short model names.** Hyphenated model ids are prettified for Discord (`DeepSeek-v4-1-flash-1214` → `DeepSeek v4.1 Flash`); set `short_model = false` to keep the raw name.
 - **Subagent awareness.** While subagents run, the state line adds `1 subagent` / `2 subagents`, and their tokens count toward the total.
 - **Tern widget.** `Discord: Thinking`, `Discord: idle`, `Discord: off`, `Discord: offline`, `Discord: no session`, with a hover card (activity, model, tokens, subagents). Add it from the widget bar's **Edit widgets…** as **Discord RPC**.
-- **Tern palette commands.** *Discord RPC: Status*, *Discord RPC: Toggle on/off*, *Discord RPC: Switch display name (omp / Tern)*, *Discord RPC: Set application ID…*.
+- **Tern palette commands.** *Discord RPC: Status*, *Discord RPC: Toggle on/off*, *Discord RPC: Switch display name (omp / Tern)*, *Discord RPC: Set large image…*, *Discord RPC: Set application ID…*.
 - **omp command.** `/discord-rpc` (`status`), `/discord-rpc on`, `/discord-rpc off`, `/discord-rpc id <application_id>`, `/discord-rpc name <text|reset>`.
+- **Custom large image.** Defaults to this repo's icon; set any `https://` image URL or uploaded Rich Presence asset key with the Tern palette command **Discord RPC: Set large image…** or `omp plugin config set omp-discord-rpc large_image <value>`.
 - **No dependencies and no third-party network calls.** The only network-like traffic is Discord's local IPC socket.
 
 ## Requirements
@@ -87,6 +88,7 @@ The Discord desktop app must be running on the same computer as omp.
 | **Discord RPC: Status** | Toast with connection state and the current activity line. |
 | **Discord RPC: Toggle on/off** | Writes `enabled` to `config.json`; running omp sessions pick it up within seconds. |
 | **Discord RPC: Switch display name (omp / Tern)** | Toggles `app_name` between `omp` and `Tern` in `config.json`. |
+| **Discord RPC: Set large image…** | Prompts for an `https://` image URL or uploaded Rich Presence asset key; empty resets to the default repo icon. Writes `large_image` to `config.json`. |
 | **Discord RPC: Set application ID…** | Prompts for the 17–20 digit ID and writes `client_id` to `config.json`. |
 
 Widget states: `Discord: <activity>` (working, accent), `Discord: idle`, `Discord: off` (disabled), `Discord: no session` (no omp running), `Discord: set app ID` (missing/invalid ID), `Discord: offline` (Discord not running or IPC refused). The widget reads `state.json` on this computer, so it shows presence for omp sessions running on the same computer as Tern (a remote-host pane's Discord presence lives on that host).
@@ -107,7 +109,7 @@ Set with `omp plugin config set omp-discord-rpc <key> <value>`, or edit the mani
 | `show_files` | `false` | Show file basenames in activity text (`Editing tracker.ts` instead of `Editing files`). |
 | `short_model` | `true` | Shorten hyphenated model ids (`DeepSeek v4.1 Flash` instead of `DeepSeek-v4-1-flash-1214`). |
 | `show_buttons` | `true` | Show the "Oh My Pi" link button on the Discord activity. |
-| `large_image` | `https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png` | Large image URL or uploaded Rich Presence asset key. Defaults to this repo's icon. Empty hides it. |
+| `large_image` | `https://raw.githubusercontent.com/Handy-Wibowo/omp-discord-rpc/main/assets/icon.png` | Large image URL or uploaded Rich Presence asset key. Defaults to this repo's icon. Empty hides it. Also settable via Tern palette **Discord RPC: Set large image…** (stored in shared `config.json`, which wins over plugin config). |
 
 Other env vars: `OMP_DISCORD_RPC_DIR` (state folder, default `~/.omp/discord-rpc`), `OMP_DISCORD_RPC_IPC_PATH` (override Discord socket path), `OMP_DISCORD_RPC_HEARTBEAT_MS` (idle re-send interval, default `15000`, minimum `5000`).
 

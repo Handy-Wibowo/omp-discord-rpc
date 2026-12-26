@@ -19,6 +19,7 @@ export interface SharedConfig {
 	client_id?: string;
 	enabled?: boolean;
 	app_name?: string;
+	large_image?: string;
 }
 
 export const DEFAULT_SETTINGS: Settings = {
@@ -71,6 +72,8 @@ export function readSharedConfig(env: NodeJS.ProcessEnv = process.env): SharedCo
 	if (enabled !== undefined) out.enabled = enabled;
 	const appName = asString(raw.app_name);
 	if (appName !== undefined && appName.length > 0) out.app_name = appName;
+	const largeImage = asString(raw.large_image);
+	if (largeImage !== undefined) out.large_image = largeImage;
 	return out;
 }
 
@@ -131,8 +134,13 @@ export async function loadSettings(cwd: string, env: NodeJS.ProcessEnv = process
 	const appName =
 		firstNonEmpty(asString(env.OMP_DISCORD_RPC_APP_NAME), asString(shared.app_name), asString(plugin.app_name)) ??
 		DEFAULT_SETTINGS.appName;
+	const pluginLargeImage = asString(plugin.large_image);
 	const largeImage =
-		asString(plugin.large_image) !== undefined ? (asString(plugin.large_image) as string) : DEFAULT_SETTINGS.largeImage;
+		shared.large_image !== undefined
+			? shared.large_image
+			: pluginLargeImage !== undefined
+				? pluginLargeImage
+				: DEFAULT_SETTINGS.largeImage;
 
 	return {
 		enabled,
